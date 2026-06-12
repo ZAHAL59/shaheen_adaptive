@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Shaheen AI · Adaptive Exam + Chapter‑Level Focus</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #F5F6F7;
+      font-family: 'Inter', sans-serif;
+      color: #1F1F1F;
+      line-height: 1.5;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr 320px;
+      min-height: 100vh;
+    }
+
+    /* ========= LEFT SIDEBAR ========= */
+    .sidebar {
+      background: #F5F6F7;
+      border-right: 1px solid #ECECEC;
+      padding: 32px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 48px;
+      padding-left: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #38A7D8, #44C08A);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: white;
+      box-shadow: 0 6px 12px rgba(54, 167, 216, 0.2);
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, #36A7D8, #42C38A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 28px;
+      font-weight: 500;
+      color: #4A5A55;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item i {
+      width: 24px;
+    }
+
+    .nav-item.active {
+      background: #E5F3EE;
+      color: #1F1F1F;
+      font-weight: 600;
+    }
+
+    /* main content */
+    .main-content {
+      padding: 28px 32px;
+      background: #F5F6F7;
+      overflow-y: auto;
+      transition: all 0.2s;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .welcome-text h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .welcome-text p {
+      color: #7E8A7A;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-ai {
+      background: linear-gradient(90deg, #2D9BD8, #4BCB83);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-weight: 600;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      height: 48px;
+      box-shadow: 0 4px 12px rgba(45, 155, 216, 0.25);
+    }
+
+    .btn-search {
+      background: linear-gradient(90deg, #7864E8, #5B8BEA);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-weight: 600;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      height: 48px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #69C0A8, #4DA7C6);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* Hero banner */
+    .hero-banner {
+      background: linear-gradient(90deg, #3AA0DB 0%, #7BC0D2 50%, #D7E6E4 100%);
+      border-radius: 28px;
+      padding: 28px 32px;
+      margin-bottom: 32px;
+    }
+
+    /* Cards & Charts */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #ECECEC;
+    }
+
+    .stat-card.gradient-bg {
+      background: linear-gradient(135deg, #38A7D8, #44C08A);
+      color: white;
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 12px 0 4px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #ECECEC;
+    }
+
+    .widget-card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #ECECEC;
+    }
+
+    .ask-btn {
+      background: linear-gradient(90deg, #36A7D8, #42C38A);
+      border: none;
+      border-radius: 999px;
+      padding: 12px;
+      width: 100%;
+      font-weight: 600;
+      color: white;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    /* Right Sidebar - Adaptive Focus Card (enhanced with chapter/topic) */
+    .adaptive-focus-card {
+      background: linear-gradient(135deg, #F8FFFC, #FFFFFF);
+      border-left: 5px solid #42C38A;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(66, 195, 138, 0.12);
+    }
+
+    .focus-badge {
+      background: #E5F3EE;
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1F6E5C;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .weak-area-item {
+      margin: 16px 0;
+      border-bottom: 1px solid #E9F0EC;
+      padding-bottom: 12px;
+    }
+
+    .weak-area-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .chapter-topic {
+      font-size: 0.7rem;
+      color: #2D6A5C;
+      margin: 4px 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-topic i {
+      font-size: 0.7rem;
+      color: #42C38A;
+    }
+
+    .progress-mini {
+      height: 6px;
+      background: #E0E9E5;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .progress-mini-fill {
+      height: 100%;
+      background: #42C38A;
+      border-radius: 12px;
+    }
+
+    .btn-adaptive-small {
+      background: linear-gradient(90deg, #2D9BD8, #4BCB83);
+      border: none;
+      border-radius: 999px;
+      padding: 10px;
+      width: 100%;
+      font-weight: 600;
+      color: white;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .expert-card,
+    .timeline-item {
+      background: transparent;
+    }
+
+    .right-sidebar {
+      background: #FFFFFF;
+      border-left: 1px solid #ECECEC;
+      padding: 28px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 12px;
+      border-bottom: 2px solid #ECECEC;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 0;
+      font-weight: 600;
+      color: #7E8A7A;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .tab-btn.active {
+      color: #36A7D8;
+      border-bottom: 2px solid #36A7D8;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #F0F2F0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ADAPTIVE SESSION STYLES */
+    .session-container {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      margin-top: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .session-stats-bar {
+      display: flex;
+      gap: 28px;
+      background: #F5F6F7;
+      padding: 16px 24px;
+      border-radius: 60px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .question-panel {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid #ECECEC;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .option-btn {
+      background: #F5F6F7;
+      border: 1px solid #ECECEC;
+      border-radius: 60px;
+      padding: 16px 20px;
+      text-align: left;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option-btn.selected {
+      background: #E5F3EE;
+      border-color: #42C38A;
+    }
+
+    .feedback-area {
+      background: #F5F6F7;
+      border-radius: 28px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .btn-small {
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: 48px;
+      padding: 32px;
+      max-width: 460px;
+      width: 90%;
+    }
+
+    @media (max-width: 1100px) {
+      .dashboard-grid {
+        grid-template-columns: 240px 1fr 280px;
+      }
+    }
+
+    @media (max-width: 950px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar,
+      .right-sidebar {
+        position: relative;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard-grid">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-brain"></i></div>
+        <div class="logo-text">Shaheen AI</div>
+      </div>
+      <div class="nav-menu">
+        <div class="nav-item active"><i class="fas fa-chart-line"></i> Dashboard</div>
+        <div class="nav-item"><i class="fas fa-book-open"></i> Learning</div>
+        <div class="nav-item"><i class="fas fa-calendar-alt"></i> Exams</div>
+        <div class="nav-item"><i class="fas fa-chart-simple"></i> Analytics</div>
+        <div class="nav-item"><i class="fas fa-user-graduate"></i> Profile</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContentArea">
+      <!-- DASHBOARD VIEW (default) -->
+      <div id="dashboardView">
+        <div class="top-header">
+          <div class="welcome-text">
+            <h2>Welcome Back, Shaheen</h2>
+            <p>Your adaptive intelligence engine — learn smarter.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-ai" id="aiAssistantBtn"><i class="fas fa-robot"></i> AI Assistant</button>
+            <button class="btn-search"><i class="fas fa-search"></i> Search</button>
+            <div class="avatar">SS</div>
+          </div>
+        </div>
+        <div class="hero-banner">
+          <div class="hero-quote">“Make each day your masterpiece.”</div>
+          <div class="hero-sub">— John Wooden · Adaptive exams now live</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><i class="fas fa-chalkboard-user" style="color:#36A7D8; font-size:1.8rem;"></i>
+            <div class="stat-value" id="totalXPHeader">1,280</div>
+            <div class="stat-label">Total XP</div>
+          </div>
+          <div class="stat-card gradient-bg"><i class="fas fa-percent"></i>
+            <div class="stat-value" id="overallAccuracy">49<span style="font-size:1.2rem;">%</span></div>
+            <div class="stat-label">Avg Accuracy</div>
+          </div>
+          <div class="stat-card"><i class="fas fa-fire"></i>
+            <div class="stat-value" id="streakValue">0</div>
+            <div class="stat-label">🔥 Streak</div>
+          </div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-card">
+            <div class="chart-title"><i class="fas fa-chart-line"></i> Weekly Progress</div><canvas id="weeklyChart"
+              width="400" height="200"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><i class="fas fa-chart-pie"></i> Accuracy by Type</div>
+            <div id="accuracyChartContainer" class="chart-bars" style="padding: 12px 0;"></div>
+          </div>
+        </div>
+        <div class="bottom-widgets">
+          <div class="widget-card">
+            <h3><i class="fas fa-calendar-check"></i> Upcoming Exams</h3>
+            <div class="exam-item"><span>📘 Physics Final</span><span>May 30, 2025</span></div>
+            <div class="exam-item"><span>🧪 Chemistry Block</span><span>Jun 04, 2025</span></div><button class="ask-btn"
+              style="background:#36A7D8;">View all</button>
+          </div>
+          <div class="widget-card">
+            <h3><i class="fas fa-microchip"></i> Adaptive Study Plans</h3>
+            <div class="plan-item"><span>⚡ AI-Generated: Graph Analysis</span><span>Focus weak area</span></div><button
+              class="ask-btn" id="startAdaptiveBtn" style="background: linear-gradient(90deg, #2D9BD8, #4BCB83);">🚀
+              Start Adaptive Session →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADAPTIVE SESSION VIEW (hidden initially) -->
+      <div id="sessionView" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2 style="font-weight:700;">⚡ Adaptive Exam — AI Block Mode</h2>
+          <button class="btn-small" id="exitSessionBtn" style="background:#eef2f7; color:#1F1F1F;">← Exit
+            Session</button>
+        </div>
+        <div class="session-container">
+          <div class="session-stats-bar">
+            <div>🔷 Block <span id="blockNumber">1</span> · <span id="blockCorrect">0</span>/4 correct</div>
+            <div>⚡ Difficulty <span id="currentDifficultyLabel">Easy</span></div>
+            <div>🔥 Streak <span id="sessionStreakSpan">0</span></div>
+            <div>✨ Session XP: <span id="sessionXPSpan">0</span></div>
+          </div>
+          <div class="question-panel" id="questionPanel">
+            <div style="display:flex; gap:12px; margin-bottom:16px;"><span class="badge-type" id="qTypeTag"
+                style="background:#E5F3EE; padding:6px 16px; border-radius:40px;">Concept</span><span class="badge-diff"
+                id="qDifficultyTag" style="background:#FFEAC2; padding:6px 16px; border-radius:40px;">Easy</span></div>
+            <div class="question-text" id="questionText" style="font-size:1.4rem; font-weight:500; margin:20px 0;">
+              Loading...</div>
+            <div class="options-grid" id="optionsContainer"></div>
+            <div id="feedbackArea" class="feedback-area hidden">
+              <div id="feedbackMessage"></div>
+              <div id="xpFeedback" style="font-weight:600;"></div>
+              <div id="explanation"></div>
+            </div>
+            <div class="flex-btns">
+              <button id="hintBtnSess" class="btn-small" style="background:#eef2f7;" disabled>💡 Hint</button>
+              <button id="skipBtnSess" class="btn-small" style="background:#eef2f7;" disabled>⏭ Skip</button>
+              <button id="submitBtnSess" class="btn-small" style="background:#0b2b40; color:white;" disabled>✅
+                Submit</button>
+              <button id="nextBtnSess" class="btn-small" style="background:#eef2f7;" disabled>Next →</button>
+            </div>
+          </div>
+          <p style="font-size:0.8rem; margin-top:20px;">⏱️ Adaptive block updates every 4 questions · AI focuses on your
+            weakest topics.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR: Enhanced Adaptive Focus with Chapter & Topics -->
+    <aside class="right-sidebar">
+      <!-- 🎯 HIGHLIGHTED ADAPTIVE FOCUS CARD (with chapter/topic details) -->
+      <div class="adaptive-focus-card" id="adaptiveFocusCard">
+        <div class="focus-badge"><i class="fas fa-microchip"></i> Today's Adaptive Focus</div>
+        <div id="weakAreasList" style="margin: 8px 0 4px 0;">
+          <!-- Dynamic weak areas with chapter/topic appear here -->
+          <div style="font-size:0.85rem; color:#4A5A55;">Loading your personalized weak spots...</div>
+        </div>
+        <button class="btn-adaptive-small" id="adaptiveFocusStartBtn">
+          <i class="fas fa-bolt"></i> Launch Adaptive Session
+        </button>
+        <p style="font-size:0.7rem; margin-top:12px; color:#7E8A7A;">AI will prioritise these chapters & topics in
+          today's session</p>
+      </div>
+
+      <!-- Ask Expert Card (unchanged) -->
+      <div class="expert-card">
+        <div class="logo-icon" style="margin:0 auto 12px; background:linear-gradient(135deg,#7864E8,#5B8BEA);"><i
+            class="fas fa-user-tie"></i></div>
+        <h3>Ask Our Expert</h3>
+        <p style="color:#7E8A7A;">Get doubts solved by top educators</p><button class="ask-btn" id="askExpertBtn"><i
+            class="fas fa-comment-dots"></i> Ask a Question</button>
+      </div>
+
+      <div class="tab-buttons"><button class="tab-btn active" data-tab="activities">Activities</button><button
+          class="tab-btn" data-tab="notifications">Notifications</button></div>
+      <div id="activitiesPanel">
+        <div class="timeline-item">
+          <div class="timeline-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="content">
+            <p>Completed "Quadratic Equations" quiz</p><span class="time">2 hours ago</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="content">
+            <p>Adaptive practice: +120 XP gained</p><span class="time">Yesterday</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-icon"><i class="fas fa-award"></i></div>
+          <div class="content">
+            <p>Earned "Consistency" badge</p><span class="time">May 26</span>
+          </div>
+        </div>
+      </div>
+      <div id="notificationsPanel" class="hidden">
+        <div class="timeline-item"><i class="fas fa-bell" style="color:#7864E8;"></i>
+          <div>
+            <p>New AI-recommended topic: "Kinematics Graphs"</p><span class="time">30 min ago</span>
+          </div>
+        </div>
+        <div class="timeline-item"><i class="fas fa-calendar-week"></i>
+          <div>
+            <p>Reminder: Weekly test tomorrow at 10 AM</p><span class="time">2 hours ago</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 28px; background:#F5F6F7; border-radius: 20px; padding: 16px;"><i class="fas fa-microchip"
+          style="color:#36A7D8;"></i> <strong>AI Insight</strong>
+        <p style="font-size: 0.85rem; margin-top: 6px;" id="aiInsightText">Focus on Graph interpretation to boost score.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="summaryModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>📋 Session Summary</h2>
+      <div id="summaryContent"></div>
+      <div id="aiRecSummary" style="margin:16px 0;"></div><button class="btn-small" id="closeSummaryBtn"
+        style="background:#0b2b40; color:white; width:100%;">Back to Dashboard</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- FULL ADAPTIVE ENGINE with CHAPTER/TOPIC MAPPING ----------
+    const QUESTION_BANK = [
+      { id: 1, type: 'Concept', difficulty: 'Easy', text: 'What is the primary function of mitochondria?', options: ['Protein synthesis', 'ATP production', 'Lipid storage', 'DNA replication'], correct: 1, explanation: 'Mitochondria generate ATP through cellular respiration.' },
+      { id: 2, type: 'Diagram', difficulty: 'Easy', text: 'In a plant cell diagram, which organelle performs photosynthesis?', options: ['Nucleus', 'Chloroplast', 'Vacuole', 'Golgi'], correct: 1, explanation: 'Chloroplasts contain chlorophyll.' },
+      { id: 9, type: 'Assertion Reason', difficulty: 'Easy', text: 'Assertion: Steel is used for ship hulls. Reason: Steel is dense.', options: ['Both true, reason correct', 'Both true, reason NOT correct', 'Assertion true, reason false', 'Assertion false'], correct: 1, explanation: 'Steel is strong, not just dense.' },
+      { id: 12, type: 'Application', difficulty: 'Easy', text: 'Why do we use a jacket in winter?', options: ['Heat production', 'Traps air insulator', 'Reflects sunlight', 'Generates warmth'], correct: 1, explanation: 'Trapped air insulates.' },
+      { id: 13, type: 'Graph', difficulty: 'Easy', text: 'On a distance-time graph, a flat line means:', options: ['Constant speed', 'Acceleration', 'Stationary', 'Deceleration'], correct: 2, explanation: 'Stationary object.' },
+      { id: 14, type: 'Calculation', difficulty: 'Easy', text: 'What is 15% of 200?', options: ['30', '20', '15', '25'], correct: 0, explanation: '30' },
+      { id: 3, type: 'Assertion Reason', difficulty: 'Medium', text: 'Assertion: Arteries have thick walls. Reason: High pressure.', options: ['Both true, reason correct', 'Both true, reason NOT correct', 'Assertion true, reason false', 'Assertion false'], correct: 0, explanation: 'Arteries withstand high pressure.' },
+      { id: 5, type: 'Calculation', difficulty: 'Medium', text: 'A car accelerates 2 m/s² for 5s from rest. Distance?', options: ['10 m', '25 m', '50 m', '100 m'], correct: 1, explanation: 's=0.5*2*25=25m' },
+      { id: 7, type: 'Concept', difficulty: 'Medium', text: 'Oxidation is loss of:', options: ['Oxygen', 'Electrons', 'Protons', 'Hydrogen'], correct: 1, explanation: 'OIL RIG' },
+      { id: 10, type: 'Graph', difficulty: 'Medium', text: 'Steep slope on distance-time means:', options: ['High speed', 'Low speed', 'Acceleration', 'Rest'], correct: 0, explanation: 'Higher speed' },
+      { id: 4, type: 'Graph', difficulty: 'Hard', text: 'Horizontal line on velocity-time indicates:', options: ['Constant acceleration', 'Constant velocity', 'No motion', 'Increasing speed'], correct: 1, explanation: 'Zero acceleration = constant velocity' },
+      { id: 6, type: 'Application', difficulty: 'Hard', text: 'Best example of inertia:', options: ['Kicking a ball', 'Book on table', 'Pulling tablecloth quickly', 'Baking bread'], correct: 2, explanation: 'Tablecloth trick' },
+      { id: 11, type: 'Calculation', difficulty: 'Hard', text: '6 workers take 4 days, how many days for 8 workers?', options: ['3', '4', '5', '6'], correct: 0, explanation: '6*4/8=3 days' }
+    ];
+
+    // MAPPING: Question Type -> Chapter & Topic (for display in adaptive focus card)
+    const chapterTopicMap = {
+      'Concept': { chapter: 'Biology: Cell Biology', topic: 'Mitochondria & Energy Production' },
+      'Diagram': { chapter: 'Biology: Plant Cell Structure', topic: 'Organelle Identification' },
+      'Assertion Reason': { chapter: 'Physics: Properties of Materials', topic: 'Steel & Mechanical Properties' },
+      'Graph': { chapter: 'Physics: Motion in 1D', topic: 'Distance-Time & Velocity-Time Graphs' },
+      'Calculation': { chapter: 'Mathematics: Percentages & Ratios', topic: 'Percentage Calculations & Work Problems' },
+      'Application': { chapter: 'Physics: Heat & Thermodynamics', topic: 'Conduction & Everyday Applications' }
+    };
+
+    let typesList = ['Concept', 'Diagram', 'Assertion Reason', 'Graph', 'Calculation', 'Application'];
+    let perfData = {
+      attempts: { 'Concept': 12, 'Diagram': 8, 'Assertion Reason': 5, 'Graph': 10, 'Calculation': 9, 'Application': 6 },
+      correct: { 'Concept': 9, 'Diagram': 3, 'Assertion Reason': 2, 'Graph': 3, 'Calculation': 6, 'Application': 4 }
+    };
+    let totalXP = 1280;
+    let globalStreak = 0;
+    function getAccuracy(type) { let att = perfData.attempts[type] || 1, cor = perfData.correct[type] || 0; return (cor / att) * 100; }
+    function getFocusTypes() { let arr = typesList.map(t => ({ type: t, acc: getAccuracy(t) })); arr.sort((a, b) => a.acc - b.acc); return arr.slice(0, 3); }
+
+    // NEW: update the highlighted adaptive focus card with chapter & topic details
+    function updateAdaptiveFocusCard() {
+      const weakAreas = getFocusTypes();
+      const container = document.getElementById('weakAreasList');
+      if (!container) return;
+      if (weakAreas.length === 0) {
+        container.innerHTML = '<div style="font-size:0.85rem;">Complete more exams to identify weak spots.</div>';
+        return;
+      }
+      let html = `<div style="margin-bottom:8px;"><span class="focus-badge" style="background:#E5F3EE;"><i class="fas fa-chalkboard"></i> Priority chapters</span></div>`;
+      weakAreas.forEach(area => {
+        const acc = area.acc;
+        const fillPercent = Math.min(100, 100 - acc);
+        const chapterInfo = chapterTopicMap[area.type] || { chapter: 'General', topic: 'Review' };
+        html += `
+        <div class="weak-area-item">
+          <div class="weak-area-header">
+            <span><strong>${area.type}</strong></span>
+            <span>${Math.round(acc)}% accuracy</span>
+          </div>
+          <div class="chapter-topic">
+            <i class="fas fa-book"></i> ${chapterInfo.chapter} &nbsp;|&nbsp;
+            <i class="fas fa-microscope"></i> ${chapterInfo.topic}
+          </div>
+          <div class="progress-mini">
+            <div class="progress-mini-fill" style="width: ${fillPercent}%; background:#42C38A;"></div>
+          </div>
+          <div style="font-size:0.7rem; color:#5A7C6E; margin-top: 4px;">${acc < 50 ? '⚠️ Critical weakness — high priority' : 'Needs improvement'}</div>
+        </div>
+      `;
+      });
+      html += `<div style="font-size:0.75rem; margin-top:8px; color:#2D6A5C;"><i class="fas fa-robot"></i> AI will generate questions from these chapters/topics today</div>`;
+      container.innerHTML = html;
+    }
+
+    function updateDashboardUI() {
+      let totalAttempts = Object.values(perfData.attempts).reduce((a, b) => a + b, 0);
+      let totalCorrect = Object.values(perfData.correct).reduce((a, b) => a + b, 0);
+      let accuracyOverall = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+      document.getElementById('overallAccuracy').innerHTML = accuracyOverall + '<span style="font-size:1.2rem;">%</span>';
+      document.getElementById('totalXPHeader').innerText = totalXP;
+      document.getElementById('streakValue').innerText = globalStreak;
+      // update accuracy chart
+      const chartDiv = document.getElementById('accuracyChartContainer');
+      if (chartDiv) chartDiv.innerHTML = typesList.map(t => { let acc = getAccuracy(t); return `<div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;"><span style="width:120px;">${t}</span><div style="flex:1; height:8px; background:#ECECEC; border-radius:20px;"><div style="width:${acc}%; height:100%; background:#42C38A; border-radius:20px;"></div></div><span>${Math.round(acc)}%</span></div>`; }).join('');
+      let weakest = getFocusTypes()[0]?.type || 'Graph';
+      document.getElementById('aiInsightText').innerHTML = `AI insight: focus on <strong>${weakest}</strong> questions. Start adaptive session to improve.`;
+      updateAdaptiveFocusCard();   // refresh right sidebar weak areas with chapter/topic
+    }
+
+    // adaptive session state (unchanged logic)
+    let session = {
+      questionsAskedIds: [], currentQuestion: null, answered: false, blockNumber: 1, blockCorrect: 0, blockCount: 0,
+      difficulty: 'Easy', sessionXP: 0, sessionStreak: 0, sessionCorrect: 0, totalAnswered: 0,
+      focusType: getFocusTypes()[0]?.type, selectedOption: null
+    };
+    function refreshSessionUI() {
+      document.getElementById('blockNumber').innerText = session.blockNumber;
+      document.getElementById('blockCorrect').innerText = session.blockCorrect;
+      document.getElementById('currentDifficultyLabel').innerText = session.difficulty;
+      document.getElementById('sessionStreakSpan').innerText = session.sessionStreak;
+      document.getElementById('sessionXPSpan').innerText = session.sessionXP;
+    }
+    function selectNextQuestion() {
+      let available = QUESTION_BANK.filter(q => !session.questionsAskedIds.includes(q.id) && q.difficulty === session.difficulty);
+      if (available.length === 0) available = QUESTION_BANK.filter(q => q.difficulty === session.difficulty);
+      if (available.length === 0) available = QUESTION_BANK.slice();
+      const focus = session.focusType;
+      let pool = (Math.random() < 0.8 && focus) ? available.filter(q => q.type === focus) : available;
+      if (pool.length === 0) pool = available;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    function loadQuestion() {
+      let q = selectNextQuestion();
+      if (!q) return;
+      session.currentQuestion = q;
+      session.questionsAskedIds.push(q.id);
+      session.answered = false;
+      session.selectedOption = null;
+      document.getElementById('qTypeTag').innerText = q.type;
+      document.getElementById('qDifficultyTag').innerText = q.difficulty;
+      document.getElementById('questionText').innerText = q.text;
+      let optsDiv = document.getElementById('optionsContainer');
+      optsDiv.innerHTML = q.options.map((opt, idx) => `<button class="option-btn" data-opt-index="${idx}">${opt}</button>`).join('');
+      document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+      document.getElementById('submitBtnSess').disabled = false;
+      document.getElementById('skipBtnSess').disabled = false;
+      document.getElementById('hintBtnSess').disabled = false;
+      document.getElementById('nextBtnSess').disabled = true;
+      document.getElementById('feedbackArea').classList.add('hidden');
+    }
+    function adjustDifficultyBlock() {
+      let correct = session.blockCorrect;
+      let current = session.difficulty;
+      let next = current;
+      if (current === 'Easy') next = correct > 2 ? 'Medium' : 'Easy';
+      else if (current === 'Medium') next = correct >= 3 ? 'Hard' : (correct < 2 ? 'Easy' : 'Medium');
+      else if (current === 'Hard') next = correct < 2 ? 'Medium' : 'Hard';
+      session.difficulty = next;
+      session.blockNumber++;
+      session.blockCount = 0;
+      session.blockCorrect = 0;
+      refreshSessionUI();
+      alert(`🔁 Block finished. Difficulty → ${next}`);
+    }
+    function handleSubmit() {
+      if (!session.currentQuestion || session.answered || session.selectedOption === null) return;
+      let q = session.currentQuestion;
+      let isCorrect = (session.selectedOption === q.correct);
+      let type = q.type;
+      perfData.attempts[type] = (perfData.attempts[type] || 0) + 1;
+      if (isCorrect) { perfData.correct[type] = (perfData.correct[type] || 0) + 1; session.sessionCorrect++; session.blockCorrect++; session.sessionStreak++; globalStreak++; }
+      else { session.sessionStreak = 0; globalStreak = 0; }
+      let diffMult = { Easy: 1, Medium: 1.5, Hard: 2 }[q.difficulty];
+      let earned = 10 * diffMult;
+      if (isCorrect) {
+        if (session.sessionStreak >= 3) earned *= (1 + 0.2 * Math.min(session.sessionStreak, 5));
+        if (getAccuracy(type) < 50) earned *= 1.5;
+      }
+      earned = Math.round(earned);
+      session.sessionXP += earned;
+      totalXP += earned;
+      session.totalAnswered++;
+      session.blockCount++;
+      session.answered = true;
+      document.getElementById('feedbackArea').classList.remove('hidden');
+      document.getElementById('feedbackMessage').innerHTML = isCorrect ? '✅ Correct!' : '❌ Incorrect.';
+      document.getElementById('explanation').innerHTML = `<strong>Explanation:</strong> ${q.explanation}`;
+      document.getElementById('xpFeedback').innerHTML = `✨ +${earned} XP`;
+      refreshSessionUI();
+      if (session.blockCount === 4) adjustDifficultyBlock();
+      document.getElementById('submitBtnSess').disabled = true;
+      document.getElementById('skipBtnSess').disabled = true;
+      document.getElementById('hintBtnSess').disabled = true;
+      document.getElementById('nextBtnSess').disabled = false;
+      updateDashboardUI();
+    }
+    function skipQuestion() {
+      if (!session.currentQuestion || session.answered) return;
+      let q = session.currentQuestion;
+      perfData.attempts[q.type] = (perfData.attempts[q.type] || 0) + 1;
+      session.sessionStreak = 0; globalStreak = 0;
+      session.totalAnswered++; session.blockCount++;
+      session.answered = true;
+      if (session.blockCount === 4) adjustDifficultyBlock();
+      document.getElementById('feedbackArea').classList.remove('hidden');
+      document.getElementById('feedbackMessage').innerHTML = '⏭ Skipped (no XP)';
+      document.getElementById('explanation').innerHTML = `Explanation: ${q.explanation}`;
+      document.getElementById('xpFeedback').innerHTML = '0 XP';
+      document.getElementById('submitBtnSess').disabled = true;
+      document.getElementById('skipBtnSess').disabled = true;
+      document.getElementById('hintBtnSess').disabled = true;
+      document.getElementById('nextBtnSess').disabled = false;
+      refreshSessionUI();
+      updateDashboardUI();
+    }
+    function endSessionAndShowSummary() {
+      let accuracy = session.totalAnswered ? Math.round((session.sessionCorrect / session.totalAnswered) * 100) : 0;
+      document.getElementById('summaryContent').innerHTML = `<p>✅ Accuracy: ${accuracy}%</p><p>✨ XP Earned: ${session.sessionXP}</p><p>🔷 Blocks: ${session.blockNumber - 1}</p><p>📈 Final difficulty: ${session.difficulty}</p>`;
+      let weakest = getFocusTypes()[0]?.type;
+      document.getElementById('aiRecSummary').innerHTML = `🧠 AI Recommendation: practice more <strong>${weakest}</strong> questions.`;
+      document.getElementById('summaryModal').classList.remove('hidden');
+      document.getElementById('sessionView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      updateDashboardUI();
+    }
+    function startAdaptiveSession() {
+      session = {
+        questionsAskedIds: [], currentQuestion: null, answered: false, blockNumber: 1, blockCorrect: 0, blockCount: 0,
+        difficulty: 'Easy', sessionXP: 0, sessionStreak: 0, sessionCorrect: 0, totalAnswered: 0,
+        focusType: getFocusTypes()[0]?.type || 'Graph', selectedOption: null
+      };
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('sessionView').classList.remove('hidden');
+      refreshSessionUI();
+      loadQuestion();
+    }
+
+    // Event binding (including new adaptive focus button)
+    document.getElementById('startAdaptiveBtn').addEventListener('click', startAdaptiveSession);
+    document.getElementById('adaptiveFocusStartBtn').addEventListener('click', startAdaptiveSession);
+    document.getElementById('exitSessionBtn').addEventListener('click', () => { document.getElementById('sessionView').classList.add('hidden'); document.getElementById('dashboardView').classList.remove('hidden'); updateDashboardUI(); });
+    document.getElementById('closeSummaryBtn').addEventListener('click', () => { document.getElementById('summaryModal').classList.add('hidden'); });
+    document.getElementById('optionsContainer').addEventListener('click', (e) => {
+      let btn = e.target.closest('.option-btn');
+      if (!btn || session.answered) return;
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      session.selectedOption = parseInt(btn.dataset.optIndex);
+    });
+    document.getElementById('submitBtnSess').addEventListener('click', handleSubmit);
+    document.getElementById('skipBtnSess').addEventListener('click', skipQuestion);
+    document.getElementById('hintBtnSess').addEventListener('click', () => { if (session.currentQuestion) alert('💡 Hint: ' + session.currentQuestion.explanation.substring(0, 80)); });
+    document.getElementById('nextBtnSess').addEventListener('click', () => { if (session.totalAnswered >= 15) endSessionAndShowSummary(); else { loadQuestion(); refreshSessionUI(); } });
+    document.getElementById('askExpertBtn').addEventListener('click', () => alert('📚 Expert help: Your doubt will be answered within 12 hours.'));
+    document.getElementById('aiAssistantBtn').addEventListener('click', () => alert('🤖 Shaheen AI: Ask me anything about adaptive learning!'));
+
+    // initial charts (weekly)
+    new Chart(document.getElementById('weeklyChart').getContext('2d'), { type: 'line', data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], datasets: [{ label: 'Accuracy %', data: [68, 72, 79, 74, 81, 88, 86], borderColor: '#36A7D8', backgroundColor: 'rgba(54,167,216,0.05)', borderWidth: 3, pointBackgroundColor: '#42C38A', tension: 0.3, fill: true }] }, options: { responsive: true, maintainAspectRatio: true } });
+    updateDashboardUI();
+  </script>
+</body>
+
+</html>
